@@ -88,7 +88,7 @@
             border-top: 140px solid var(--envelope-color);
             transform-origin: top;
             z-index: 4;
-            transition: transform 0.8s ease-in-out;
+            transition: transform 1.5s ease-in-out;
         }
 
         .letter {
@@ -101,7 +101,7 @@
             border-radius: 4px;
             z-index: 2;
             box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            transition: transform 0.8s ease-in-out;
+            transition: transform 1.2s ease-in-out;
             padding: 20px;
             box-sizing: border-box;
             text-align: center;
@@ -481,6 +481,7 @@ body {
                 <p><strong>Bryllupsfest kl 16</strong><br>
                 Charlottenlund Travbane<br>
                 Traverbanevej 10, 2920 Charlottenlund</p>
+                <p><strong>Dresscode:</strong> Pæn påklædning</p>
             </div>
 
             <div class="info-card">
@@ -491,7 +492,7 @@ body {
 
                 <p><strong>Toastmaster</strong><br>
                 Aftenens toastmaster er Johannes Lindegaard. Eventuelle taler og festlige indslag bedes venligst koordineret med ham i god tid forud for festen.<br>
-                Han kan kontaktes på: <a href="mailto:email@email.dk" style="color: var(--gold-accent); text-decoration: none;">email@email.dk</a></p>
+                Han kan kontaktes på: <a href="mailto:jc@elbertlindegaard.dk" style="color: var(--gold-accent); text-decoration: none;">jc@elbertlindegaard.dk</a></p>
             </div>
 
             <div class="info-card">
@@ -540,7 +541,7 @@ body {
             
             <div class="gallery">
                 <img src="idaogemilsitges.jpeg" alt="Ida og Emil i Sitges" style="object-position: bottom;">
-                <img src="sølvbryllupkys.JPG" alt="Sølvbryllupskys">
+                <img src="sølvbryllupkys.JPG" alt="Sølvbryllupskys" style="object-position: 75% 50%;">
                 <img src="sølvbryllupcute.jpeg" alt="Sølvbryllup">
                 <img src="fanø.jpeg" alt="Fanø">
                 <img src="verona.jpeg" alt="Verona">
@@ -575,7 +576,7 @@ body {
                 // Sætter en timer der helt fjerner elementet, så det ikke kan sidde fast og blokere
                 setTimeout(() => {
                     introScreen.style.display = 'none';
-                }, 1000);
+                }, 3000);
             };
 
             // Den automatiske animation
