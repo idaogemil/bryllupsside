@@ -7,7 +7,7 @@
     <meta name="description" content="Praktiske informationer, tidsplan og minder i anledning af Ida og Emils bryllup den 12. juni 2027.">
 
     <!-- Favicon med monogram -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232B3328'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='%23E8DEC8' font-family='Georgia,serif' font-size='22' font-style='italic'%3EI%26E%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23243847'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='%23EFE7D8' font-family='Georgia,serif' font-size='22' font-style='italic'%3EI%26E%3C/text%3E%3C/svg%3E">
 
     <!-- Google Fonts: Cormorant Garamond (editorial serif), DM Sans (moderne brødtekst) & Pinyon Script (kalligrafi) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,22 +20,22 @@
            ==================================================== */
         :root {
             --bg-linen: #F9F6F1;
-            --bg-sand: #F1EBE1;
+            --bg-sand: #F1ECE3;
             --bg-card: #FFFFFF;
-            --bg-deep: #2B3328;
-            --bg-deep-soft: #384234;
+            --bg-deep: #243847;
+            --bg-deep-soft: #314A5E;
 
-            --ink: #242320;
-            --ink-muted: #5F5B53;
-            --ink-light: #8B857B;
-            --ink-on-dark: #F7F3EC;
+            --ink: #222629;
+            --ink-muted: #5A6066;
+            --ink-light: #838A90;
+            --ink-on-dark: #F6F4EF;
 
-            --sage: #5E6B58;
-            --sage-soft: #E9EDE6;
+            --sage: #4F728A;
+            --sage-soft: #E7EFF4;
             --gold: #B69868;
             --gold-light: #D5BC91;
-            --gold-hairline: rgba(182, 152, 104, 0.34);
-            --border-subtle: rgba(36, 35, 32, 0.085);
+            --gold-hairline: rgba(182, 152, 104, 0.36);
+            --border-subtle: rgba(36, 56, 71, 0.09);
 
             --font-serif: 'Cormorant Garamond', Georgia, serif;
             --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -131,8 +131,8 @@
             position: absolute;
             inset: 0;
             border-radius: 8px;
-            background: linear-gradient(180deg, #C7B69D 0%, #D9C9B3 100%);
-            box-shadow: 0 32px 70px -18px rgba(45, 36, 24, 0.28), 0 8px 20px -8px rgba(45, 36, 24, 0.14);
+            background: linear-gradient(180deg, #5C7F97 0%, #3E5D74 100%);
+            box-shadow: 0 32px 70px -18px rgba(36, 56, 71, 0.28), 0 8px 20px -8px rgba(36, 56, 71, 0.14);
         }
 
         .envelope-letter {
@@ -632,7 +632,7 @@
             position: relative;
             min-height: 100%;
             overflow: hidden;
-            background: #2B3328;
+            background: #243847;
         }
 
         .hero-bg {
@@ -1108,23 +1108,38 @@
             position: relative;
             z-index: 2;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.65rem;
             margin: 2.75rem 0;
         }
 
         .timeline-break {
             display: inline-flex;
+            flex-direction: column;
             align-items: center;
-            gap: 0.75rem;
-            background: var(--bg-linen);
+            gap: 0.45rem;
+            background: var(--bg-card);
             border: 1px solid var(--gold-hairline);
-            border-radius: 999px;
-            padding: 0.45rem 1.85rem;
+            border-radius: var(--radius-md);
+            padding: 1.15rem 2rem 1.3rem;
+            max-width: 520px;
+            text-align: center;
+            box-shadow: 0 10px 28px -12px rgba(36, 56, 71, 0.12);
+        }
+
+        .timeline-break-script {
             font-family: var(--font-script);
             font-size: 2.05rem;
-            line-height: 1.15;
+            line-height: 1.1;
             color: var(--sage);
-            box-shadow: 0 8px 24px -10px rgba(36, 35, 32, 0.12);
+        }
+
+        .timeline-break-note {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--ink-muted);
+            margin: 0;
         }
 
         /* ====================================================
@@ -1140,8 +1155,8 @@
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.35rem;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.2rem;
         }
 
         .gallery-item {
@@ -1149,12 +1164,21 @@
             margin: 0;
             border-radius: var(--radius-md);
             overflow: hidden;
-            aspect-ratio: 4 / 5;
-            background: linear-gradient(145deg, #EAE2D6 0%, #DCD2C3 100%);
+            height: 400px;
+            grid-column: span 4;
+            background: linear-gradient(145deg, #E6EDF2 0%, #D7E2EA 100%);
             cursor: pointer;
             box-shadow: var(--shadow-card);
             border: 1px solid var(--border-subtle);
         }
+
+        /* Redaktionel magasin-rytme (2 - 3 - 2 - 3 - 2) på desktop */
+        .gallery-item:nth-child(1) { grid-column: span 7; height: 430px; }
+        .gallery-item:nth-child(2) { grid-column: span 5; height: 430px; }
+        .gallery-item:nth-child(6) { grid-column: span 5; height: 430px; }
+        .gallery-item:nth-child(7) { grid-column: span 7; height: 430px; }
+        .gallery-item:nth-child(11) { grid-column: span 5; height: 420px; }
+        .gallery-item:nth-child(12) { grid-column: span 7; height: 420px; }
 
         .gallery-item img {
             width: 100%;
@@ -1398,7 +1422,7 @@
 
         .upload-visual {
             position: relative;
-            background: linear-gradient(155deg, #EFE8DC 0%, #E5DCCB 100%);
+            background: linear-gradient(155deg, #E8EFF4 0%, #D9E5EE 100%);
             border-left: 1px solid var(--border-subtle);
             display: flex;
             align-items: center;
@@ -1456,11 +1480,11 @@
         }
 
         .polaroid--back .polaroid-frame {
-            background: linear-gradient(145deg, #DCE3D7 0%, #C6D1BF 100%);
+            background: linear-gradient(145deg, #D3E1EB 0%, #B4CADB 100%);
         }
 
         .polaroid--front .polaroid-frame {
-            background: linear-gradient(145deg, #2B3328 0%, #3E4A39 100%);
+            background: linear-gradient(145deg, #243847 0%, #375368 100%);
             color: var(--gold-light);
         }
 
@@ -1753,14 +1777,34 @@
             }
 
             .timeline-break-wrap {
-                justify-content: flex-start;
+                align-items: flex-start;
                 padding-left: 3.6rem;
                 margin: 2rem 0;
+            }
+
+            .timeline-break {
+                text-align: left;
+                align-items: flex-start;
+                padding: 1rem 1.3rem;
             }
 
             .gallery-grid {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 0.85rem;
+            }
+
+            .gallery-item,
+            .gallery-item:nth-child(n) {
+                grid-column: span 1;
+                height: auto;
+                aspect-ratio: 4 / 5;
+            }
+
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(8),
+            .gallery-item:nth-child(12) {
+                grid-column: span 2;
+                aspect-ratio: 4 / 3;
             }
 
             .gallery-caption {
@@ -2086,7 +2130,7 @@
                         <p class="card-kicker">Ønsker &amp; inspiration</p>
 
                         <div class="card-block">
-                            <p class="card-text">
+                            <p class="card-text" id="giftsText">
                                 Skulle I ønske at glæde os med en gave, har vi oprettet en ønskeseddel på Ønskeskyen. Se det dog udelukkende som inspiration – vi elsker personlige gaver, overraskelser og oplevelser, som vi kan nyde sammen.
                             </p>
                         </div>
@@ -2120,7 +2164,7 @@
                             <path d="M14 18V2"/>
                         </svg>
                     </div>
-                    <p class="section-lead">Her kan I se, hvordan dagen kommer til at forløbe:</p>
+                    <p class="section-lead" id="timelineLead">Her kan I se, hvordan dagen kommer til at forløbe:</p>
                 </div>
 
                 <div class="timeline-wrapper">
@@ -2158,7 +2202,10 @@
 
                     <!-- ~ Senere ~ -->
                     <div class="timeline-break-wrap reveal">
-                        <div class="timeline-break">~ Senere ~</div>
+                        <div class="timeline-break">
+                            <span class="timeline-break-script">~ Senere ~</span>
+                            <p class="timeline-break-note">Pause mens brudeparret får taget billeder. Her er der mulighed for at besøge Rungsted Havn eller slappe af.</p>
+                        </div>
                     </div>
 
                     <!-- 16:00 -->
@@ -2369,8 +2416,8 @@
                 <div class="upload-card reveal">
                     <div class="upload-content">
                         <span class="eyebrow">Efter festen &middot; Fælles album</span>
-                        <h2 class="upload-title">Del jeres billeder med os</h2>
-                        <p class="upload-text">
+                        <h2 class="upload-title" id="uploadTitle">Del jeres billeder med os</h2>
+                        <p class="upload-text" id="uploadText">
                             Vi vil elske at genopleve dagen gennem jeres øjne. Har I taget billeder fra kirken, receptionen eller festen, må I meget gerne uploade dem alle sammen i vores fælles album efter festen.
                         </p>
                         <div class="upload-actions">
@@ -2548,7 +2595,9 @@
 
             if (activeGuest) {
                 const greeting = `Kære ${activeGuest.name}`;
+                const pronounSubj = activeGuest.singular ? "du" : "I";
                 const pronounObj = activeGuest.singular ? "dig" : "jer";
+                const pronounPoss = activeGuest.singular ? "dine" : "jeres";
                 const rsvpSubjPronoun = activeGuest.singular ? "Jeg" : "Vi";
 
                 document.title = `${greeting} — Ida & Emils Bryllup`;
@@ -2568,6 +2617,26 @@
                 const welcomeLead = document.getElementById("welcomeLead");
                 if (welcomeLead) {
                     welcomeLead.textContent = `I anledning af vores bryllup d. 12. juni 2027 har vi på denne side samlet en række praktiske informationer til ${pronounObj}. Vi glæder os til at fejre dagen med ${pronounObj}!`;
+                }
+
+                const giftsText = document.getElementById("giftsText");
+                if (giftsText) {
+                    giftsText.textContent = `Skulle ${pronounSubj} ønske at glæde os med en gave, har vi oprettet en ønskeseddel på Ønskeskyen. Se det dog udelukkende som inspiration – vi elsker personlige gaver, overraskelser og oplevelser, som vi kan nyde sammen.`;
+                }
+
+                const timelineLead = document.getElementById("timelineLead");
+                if (timelineLead) {
+                    timelineLead.textContent = `Her kan ${pronounSubj} se, hvordan dagen kommer til at forløbe:`;
+                }
+
+                const uploadTitle = document.getElementById("uploadTitle");
+                if (uploadTitle) {
+                    uploadTitle.textContent = `Del ${pronounPoss} billeder med os`;
+                }
+
+                const uploadText = document.getElementById("uploadText");
+                if (uploadText) {
+                    uploadText.textContent = `Vi vil elske at genopleve dagen gennem ${pronounPoss} øjne. Har ${pronounSubj} taget billeder fra kirken, receptionen eller festen, må ${pronounSubj} meget gerne uploade dem alle sammen i vores fælles album efter festen.`;
                 }
 
                 const footerLead = document.getElementById("footerLead");
