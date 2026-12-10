@@ -276,11 +276,30 @@
         }
 
         .intro-hint {
-            font-size: 0.72rem;
-            letter-spacing: 0.22em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.85rem 2rem;
+            border-radius: 999px;
+            background: var(--bg-deep);
+            color: #FFFDF9;
+            font-size: clamp(0.88rem, 2.5vw, 0.98rem);
+            font-weight: 500;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
-            color: var(--ink-light);
-            opacity: 0.85;
+            box-shadow: 0 14px 32px -10px rgba(43, 51, 40, 0.38);
+            transition: transform 0.25s ease, background-color 0.25s ease;
+            animation: hintPulse 2.4s ease-in-out infinite;
+        }
+
+        #intro-screen:hover .intro-hint {
+            background: var(--sage);
+        }
+
+        @keyframes hintPulse {
+            0%, 100% { transform: translateY(0); opacity: 0.92; }
+            50% { transform: translateY(-3px); opacity: 1; }
         }
 
         /* ====================================================
@@ -1351,8 +1370,12 @@
         .upload-copy-btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 0.5rem;
-            padding: 0.92rem 1.35rem;
+            width: auto;
+            height: auto;
+            white-space: nowrap;
+            padding: 0.92rem 1.45rem;
             border-radius: 999px;
             border: 1px solid var(--border-subtle);
             background: var(--bg-linen);
@@ -1363,6 +1386,7 @@
             letter-spacing: 0.08em;
             text-transform: uppercase;
             cursor: pointer;
+            box-shadow: none;
             transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
         }
 
@@ -2361,7 +2385,7 @@
                                     <path d="M7 17L17 7M7 7h10v10"/>
                                 </svg>
                             </a>
-                            <button type="button" class="upload-copy-btn copy-btn" data-copy="https://cloud.selfiecam.dk/share/fd17ac002f85f36dd077c30842c4f3121643f2acf632730b193e518c2104a998" data-copy-label="Link til billedalbum kopieret!">
+                            <button type="button" class="upload-copy-btn" data-copy="https://cloud.selfiecam.dk/share/fd17ac002f85f36dd077c30842c4f3121643f2acf632730b193e518c2104a998" data-copy-label="Link til billedalbum kopieret!">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2"/>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
@@ -2597,10 +2621,6 @@
                 introTimers.push(setTimeout(() => {
                     envelopeStage.classList.add("lift-letter");
                 }, 1150));
-
-                introTimers.push(setTimeout(() => {
-                    closeIntro();
-                }, activeGuest ? 3400 : 2850));
             };
 
             playIntro();
@@ -2705,7 +2725,7 @@
                 toastTimer = setTimeout(() => toast.classList.remove("visible"), 2400);
             };
 
-            document.querySelectorAll(".copy-btn").forEach((btn) => {
+            document.querySelectorAll("[data-copy]").forEach((btn) => {
                 btn.addEventListener("click", async () => {
                     const value = btn.dataset.copy;
                     const label = btn.dataset.copyLabel || `Kopieret: ${value}`;
